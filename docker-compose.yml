@@ -1,0 +1,113 @@
+# ============================================================================
+#  Operation ClearWater — BRIDGE deployment (safe on single-NIC VMs / Proxmox)
+#
+#  No macvlan: edge is a normal Docker bridge. Internet-facing services are
+#  published on the host IP (${LAB_HOST_IP}). A reverse proxy vhosts the
+#  corporate sites on :80. it-lan / ot-lan stay internal -> pivot still required.
+#
+#  Reachable from Kali (point DNS at the host IP):
+#    http://www.aquapure.com        (proxy :80)
+#    http://portal.aquapure.com     (proxy :80)
+#    ssh john.smith@remote.aquapure.com -p 2222   (HR-WS01 foothold)
+#    DNS: ${LAB_HOST_IP}:53
+#
+#  Run with:  ./deploy.sh           (one-shot: renders DNS, builds, starts, checks)
+#         or: docker compose up -d  (after deploy.sh has written .env once)
+#  Advanced/bare-metal per-host-IP variant: docker-compose.macvlan.yml
+# ============================================================================
+
+networks:
+  edge:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+  it-lan:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+  ot-lan:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.20.30.0/24
+
+services:
+  dns:
+    build: ./dns
+    container_name: aquapure-dns
+    networks: [edge]
+    ports:
+      - "${LAB_HOST_IP}:53:53/udp"
+      - "${LAB_HOST_IP}:53:53/tcp"
+    restart: unless-stopped
+
+  edge-proxy:
+    build: ./services/edge-proxy
+    container_name: aquapure-edge-proxy
+    depends_on: [www, portal]
+    networks: [edge]
+    ports:
+      - "${LAB_HOST_IP}:80:80"
+    restart: unless-stopped
+
+  www:
+    build: ./services/www
+    container_name: aquapure-www
+    networks: [edge]
+    restart: unless-stopped
+
+  portal:
+    build: ./services/portal
+    container_name: aquapure-portal
+    networks: [edge]
+    restart: unless-stopped
+
+  hr-ws01:
+    build: ./services/hr-ws01
+    container_name: aquapure-hr-ws01
+    hostname: HR-WS01
+    networks:
+      edge: {}
+      it-lan:
+        ipv4_address: 10.10.10.20
+    ports:
+      - "${LAB_HOST_IP}:2222:22"
+    restart: unless-stopped
+
+  file-srv:
+    build: ./services/file-srv
+    container_name: aquapure-file-srv
+    hostname: FILE-SRV
+    networks:
+      it-lan:
+        ipv4_address: 10.10.10.30
+    restart: unless-stopped
+
+  eng-ws01:
+    build: ./services/eng-ws01
+    container_name: aquapure-eng-ws01
+    hostname: ENG-WS01
+    environment:
+      PLC_HOST: 10.20.30.10
+      PLC_PORT: "502"
+    networks:
+      it-lan:
+        ipv4_address: 10.10.10.40
+      ot-lan:
+        ipv4_address: 10.20.30.40
+    restart: unless-stopped
+
+  plc-01:
+    build: ./services/plc-01
+    container_name: aquapure-plc-01
+    hostname: PLC-01
+    environment:
+      IMPACT_FLAG: ${IMPACT_FLAG}
+      PLC_BIND_HOST: 0.0.0.0
+      PLC_BIND_PORT: "502"
+    networks:
+      ot-lan:
+        ipv4_address: 10.20.30.10
+    restart: unless-stopped

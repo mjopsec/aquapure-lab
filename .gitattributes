@@ -1,0 +1,6 @@
+# Keep shell scripts and configs LF so they run on the Linux lab host.
+*.sh    text eol=lf
+*.conf  text eol=lf
+*.py    text eol=lf
+Dockerfile text eol=lf
+* text=auto

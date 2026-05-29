@@ -1,0 +1,6 @@
+  ┌───────────────────────────────────────┐
+  │  IT-Vault.kdbx                          │
+  │  master pw:  aquapure                   │
+  │  (CHANGE THIS!! — IT-0442)              │
+  │  - do not email the vault file          │
+  └───────────────────────────────────────┘

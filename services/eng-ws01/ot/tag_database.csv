@@ -1,0 +1,21 @@
+TagName,Description,DataType,ModbusType,ModbusAddress,PLCAddress,Units,EngLow,EngHigh,Normal
+PH_AI,Clearwell pH analyzer (AI),INT,InputRegister,30001,%IW0,pH x100,0,1400,720
+FT101_FLOW_IN,Raw water flow in,INT,InputRegister,30002,%IW1,L/min,0,1000,520
+LT102_NAOH_TANK,NaOH day-tank level,INT,InputRegister,30003,%IW2,percent,0,100,80
+LT103_CLEARWELL,Clearwell water level,INT,InputRegister,30004,%IW3,cm,0,300,210
+AT104_TURBIDITY,Turbidity analyzer,INT,InputRegister,30005,%IW4,NTU x10,0,500,12
+TT105_TEMP,Water temperature,INT,InputRegister,30006,%IW5,degC x10,0,500,215
+AT106_CL2,Free chlorine analyzer,INT,InputRegister,30007,%IW6,ppm x100,0,500,195
+PT101_PRESS,Discharge pressure,INT,InputRegister,30008,%IW7,PSI x10,0,1000,448
+NAOH_ACTUAL,NaOH residual in product (calc),INT,InputRegister,30009,%IW8,ppm x10,0,65535,1110
+ALARM_WORD,Alarm bitmask,WORD,InputRegister,30010,%IW9,bits,0,65535,0
+FT103_FLOW_OUT,Treated water flow out,INT,InputRegister,30011,%IW10,L/min,0,1000,505
+NAOH_DOSING_SP,NaOH (caustic) dosing setpoint,INT,HoldingRegister,40001,%QW0,ppm,0,65535,111
+CL2_DOSING_SP,Chlorine dosing setpoint,INT,HoldingRegister,40002,%QW1,ppm x100,0,1000,200
+FLOW_SP,Plant flow setpoint,INT,HoldingRegister,40003,%QW2,L/min,0,1000,520
+DOSING_PUMP_SPEED,Dosing pump speed command,INT,HoldingRegister,40004,%QW3,percent,0,100,75
+MAIN_PUMP_CMD,Main pump run command,BOOL,Coil,00001,%QX0.0,on/off,0,1,1
+DOSING_PUMP_CMD,Dosing pump run command,BOOL,Coil,00002,%QX0.1,on/off,0,1,1
+OUTLET_VALVE_CMD,Outlet valve open command,BOOL,Coil,00003,%QX0.2,on/off,0,1,1
+ESTOP,Emergency stop (stops dosing),BOOL,Coil,00004,%QX0.3,on/off,0,1,0
+CL2_PUMP_CMD,Chlorine pump run command,BOOL,Coil,00005,%QX0.4,on/off,0,1,1

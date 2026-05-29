@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — AquaPure Industries</title>
+  <meta name="description" content="Get in touch with AquaPure Industries. Visit our West Plant, call us, or email info@aquapure.com." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231c82c2' d='M12 2C8 8 5 11 5 15a7 7 0 0014 0c0-4-3-7-7-13z'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="AquaPure Industries home">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c82c2"/><stop offset="1" stop-color="#14a3b8"/></linearGradient></defs><path fill="url(#g1)" d="M12 2C8 8 5 11 5 15a7 7 0 0014 0c0-4-3-7-7-13z"/></svg>
+        <span>AquaPure<small>Industries</small></span>
+      </a>
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav__cta"><a class="btn btn--primary" href="contact.html">Get a Quote</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow hero__eyebrow">Contact Us</span>
+      <h1>Let's talk water</h1>
+      <p>Whether you need a bottled-water supply quote or municipal treatment services, our team is ready to help.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+
+      <div>
+        <span class="eyebrow">Reach Us</span>
+        <h2>Get in touch</h2>
+        <p>Our West Plant office is open Monday to Friday, 8:00am – 5:00pm.</p>
+        <ul class="info-list">
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+            <div><strong>West Plant — Head Office</strong><span>1840 Riverside Industrial Way<br />Westbrook, WB 90210</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8 9.6a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg></span>
+            <div><strong>Phone</strong><span><a href="tel:+15550182200">+1 (555) 018-2200</a></span></div>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <div><strong>General Enquiries</strong><span><a href="mailto:info@aquapure.com">info@aquapure.com</a></span></div>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0110 0v3"/></svg></span>
+            <div><strong>Employees</strong><span>Staff and field engineers can sign in to the <a href="http://portal.aquapure.com">Employee Portal</a>.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <h3 style="margin-bottom:18px;">Send us a message</h3>
+        <form data-contact novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" required />
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" placeholder="Bottled water supply enquiry" />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="How can we help?"></textarea>
+          </div>
+          <button class="btn btn--primary" type="submit">Send Message</button>
+          <p class="form-note" style="display:none;margin-top:14px;color:var(--ok);font-weight:600;">Thanks! Your message has been received. We'll be in touch shortly.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2cc4d6" d="M12 2C8 8 5 11 5 15a7 7 0 0014 0c0-4-3-7-7-13z"/></svg>AquaPure</div>
+          <p>Pure Water. Trusted Quality. Delivering safe, clean water to communities and businesses since 2003.</p>
+        </div>
+        <div><h4>Company</h4><a href="about.html">About Us</a><a href="team.html">Leadership</a><a href="careers.html">Careers</a><a href="news.html">Newsroom</a></div>
+        <div><h4>Services</h4><a href="index.html">Bottled Water</a><a href="index.html">Municipal Treatment</a><a href="index.html">Quality Assurance</a><a href="contact.html">Request a Quote</a></div>
+        <div><h4>Connect</h4><a href="contact.html">Contact</a><a href="mailto:info@aquapure.com">info@aquapure.com</a><a href="http://portal.aquapure.com">Employee Portal</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> AquaPure Industries. All rights reserved.</span>
+        <span><a href="about.html">Privacy Policy</a><a href="about.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

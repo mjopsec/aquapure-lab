@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>AquaPure Portal — Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231e88c7' d='M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0c0-3.5-3-7-7-13z'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- Top navigation -->
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">
+            {% include 'logo.svg' %}
+            <div class="brand-text">
+                <span class="brand-name">AquaPure</span>
+                <span class="brand-sub">Secure Access Portal</span>
+            </div>
+        </div>
+        <div class="topbar-user">
+            <div class="who">
+                <div class="name">{{ user_name }}</div>
+                <div class="role">{{ title }}</div>
+            </div>
+            <div class="avatar">{{ user_name[0] }}{{ user_name.split(' ')[1][0] }}</div>
+            <a class="logout-link" href="{{ url_for('logout') }}">Sign out</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="page-head">
+        <h1>Welcome, {{ user_name }}</h1>
+        <p><span class="status-dot"></span>Connected to AquaPure corporate network &middot;
+           Session established {{ "%02d"|format(29) }} May 2025</p>
+    </div>
+
+    <div class="grid">
+
+        <!-- Left column: apps -->
+        <div class="panel">
+            <div class="panel-head">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1565a3" aria-hidden="true">
+                    <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>
+                </svg>
+                My Applications
+            </div>
+            <div class="panel-body">
+                <div class="tiles">
+
+                    <a class="tile" href="#" onclick="return false;">
+                        <span class="tile-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 3.2V17h16V8.2l-8 5-8-5zM5.5 7l6.5 4L18.5 7h-13z"/>
+                            </svg>
+                        </span>
+                        <span class="tile-text">
+                            <span class="t-title">Webmail</span>
+                            <span class="t-sub">mail.aquapure.com</span>
+                        </span>
+                    </a>
+
+                    <a class="tile" href="#" onclick="return false;">
+                        <span class="tile-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M5 3h11l4 4v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm9 1.5V8h3.5L14 4.5zM7 11h10v1.6H7V11zm0 3.4h10V16H7v-1.6zM7 8h4v1.6H7V8z"/>
+                            </svg>
+                        </span>
+                        <span class="tile-text">
+                            <span class="t-title">Internal Wiki</span>
+                            <span class="t-sub">Knowledge base &amp; runbooks</span>
+                        </span>
+                    </a>
+
+                    <a class="tile" href="#" onclick="return false;">
+                        <span class="tile-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4z"/>
+                            </svg>
+                        </span>
+                        <span class="tile-text">
+                            <span class="t-title">Remote Desktop Gateway</span>
+                            <span class="t-sub">RDS / SSH workstation access</span>
+                        </span>
+                    </a>
+
+                    <a class="tile" href="#" onclick="return false;">
+                        <span class="tile-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2a7 7 0 0 1 7 7v1.1a3 3 0 0 1 2 2.8V19a3 3 0 0 1-3 3h-4v-2h4a1 1 0 0 0 1-1v-6.1a1 1 0 0 0-1-1h-1V9a5 5 0 0 0-10 0v2.9H6a1 1 0 0 0-1 1V19a1 1 0 0 0 1 1h1v-9a5 5 0 0 1 10 0v8h-2v-8a3 3 0 0 0-6 0v9H6a3 3 0 0 1-3-3v-6.1a3 3 0 0 1 2-2.8V9a7 7 0 0 1 7-7z"/>
+                            </svg>
+                        </span>
+                        <span class="tile-text">
+                            <span class="t-title">IT Helpdesk</span>
+                            <span class="t-sub">Tickets &amp; support requests</span>
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Right column: session details -->
+        <div class="panel">
+            <div class="panel-head">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1565a3" aria-hidden="true">
+                    <path d="M12 1 3 5v6c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V5l-9-4z"/>
+                </svg>
+                Session Details
+            </div>
+            <div class="panel-body">
+                <div class="kv">
+                    <div class="row"><span class="k">User</span><span class="v"><code>{{ username }}</code></span></div>
+                    <div class="row"><span class="k">Email</span><span class="v"><code>{{ email }}</code></span></div>
+                    <div class="row"><span class="k">Role</span><span class="v">{{ title }}</span></div>
+                    <div class="row"><span class="k">Assigned workstation</span><span class="v"><code>{{ workstation }}</code></span></div>
+                    <div class="row"><span class="k">Gateway</span><span class="v">{{ version }}</span></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Announcements / IT Notice -->
+    <div class="panel" style="margin-top:22px;">
+        <div class="panel-head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#1565a3" aria-hidden="true">
+                <path d="M3 11h3l9-6v14l-9-6H3v-2zm15-1.5a3 3 0 0 1 0 5V9.5z"/>
+            </svg>
+            Announcements &amp; IT Notice
+        </div>
+        <div class="panel-body">
+
+            <div class="notice">
+                <h3>Remote Workstation Access Now Available (MOTD)</h3>
+                <p>IT has enabled self-service remote shell access to your assigned
+                   workstation <strong>{{ workstation }}</strong>. You can now reach it
+                   over SSH via the Remote Desktop Gateway at
+                   <code>{{ gateway }}</code> (SSH port <code>2222</code>) using
+                   <strong>the same corporate username and password you used to sign in
+                   to this portal</strong> &mdash; no separate VPN credential is required.</p>
+                <p>If you have trouble connecting to <code>{{ workstation }}</code>,
+                   open a ticket with the IT Helpdesk and quote your session token below.</p>
+                <div class="token-banner">
+                    <span class="lbl">Session MOTD / Access Token</span>
+                    {{ flag }}
+                </div>
+                <p class="meta">Posted by IT Operations &middot; AquaPure SecureGateway &middot; Internal use only</p>
+            </div>
+
+            <div class="notice">
+                <h3>Scheduled Maintenance &mdash; Plant File Server</h3>
+                <p>The corporate file server (<code>FILE-SRV</code>) will undergo
+                   routine maintenance this weekend. Shared drives and the IT document
+                   vault may be briefly unavailable. Please save local copies of any
+                   in-progress work.</p>
+                <p class="meta">Posted by IT Operations &middot; 27 May 2025</p>
+            </div>
+
+            <div class="notice">
+                <h3>Reminder: Password Hygiene</h3>
+                <p>Please avoid reusing the same password across systems and rotate
+                   your corporate password every 90 days. Contact the IT Helpdesk if
+                   you need assistance with a reset.</p>
+                <p class="meta">Posted by IT Security &middot; 20 May 2025</p>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<footer class="dash-foot">
+    Authorized users only. Activity is monitored. &middot; {{ version }} &middot;
+    &copy; 2021&ndash;2025 AquaPure Industries.
+</footer>
+
+</body>
+</html>

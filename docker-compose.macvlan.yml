@@ -1,0 +1,116 @@
+# ============================================================================
+#  Operation ClearWater — OPTIONAL / ADVANCED macvlan variant (bare-metal)
+#
+#  This gives each edge service its OWN routable IP (more realistic) instead of
+#  publishing on the host IP. Use ONLY on bare metal or a hypervisor where the
+#  VM's NIC allows promiscuous mode + multiple MACs.
+#
+#  !! WARNING: on Proxmox/VMware/Hyper-V with default MAC filtering, attaching a
+#     macvlan to the VM's only NIC can ISOLATE THE HOST (lost SSH). The default
+#     ./deploy.sh + docker-compose.yml use safe bridge networking instead.
+#
+#  Requires these env vars (e.g. in .env):
+#     EDGE_PARENT, EDGE_SUBNET, EDGE_GATEWAY, IP_DNS, IP_PORTAL, IP_WWW, IP_HRWS_EDGE
+#  Run with:  docker compose -f docker-compose.macvlan.yml up -d
+# ============================================================================
+
+networks:
+  edge:
+    driver: macvlan
+    driver_opts:
+      parent: ${EDGE_PARENT}
+    ipam:
+      config:
+        - subnet: ${EDGE_SUBNET}
+          gateway: ${EDGE_GATEWAY}
+  it-lan:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+  ot-lan:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.20.30.0/24
+
+services:
+  # ── Edge / internet-facing ────────────────────────────────────────────────
+  dns:
+    build: ./dns
+    container_name: aquapure-dns
+    hostname: ns1
+    networks:
+      edge:
+        ipv4_address: ${IP_DNS}
+    restart: unless-stopped
+
+  www:
+    build: ./services/www
+    container_name: aquapure-www
+    hostname: www
+    networks:
+      edge:
+        ipv4_address: ${IP_WWW}
+    restart: unless-stopped
+
+  portal:
+    build: ./services/portal
+    container_name: aquapure-portal
+    hostname: portal
+    networks:
+      edge:
+        ipv4_address: ${IP_PORTAL}
+    restart: unless-stopped
+
+  # ── Corporate IT LAN ──────────────────────────────────────────────────────
+  # HR-WS01 is the foothold: reachable from Kali (edge) AND on the it-lan so the
+  # operator can pivot inward after reusing the portal credentials over SSH.
+  hr-ws01:
+    build: ./services/hr-ws01
+    container_name: aquapure-hr-ws01
+    hostname: HR-WS01
+    networks:
+      edge:
+        ipv4_address: ${IP_HRWS_EDGE}
+      it-lan:
+        ipv4_address: 10.10.10.20
+    restart: unless-stopped
+
+  file-srv:
+    build: ./services/file-srv
+    container_name: aquapure-file-srv
+    hostname: FILE-SRV
+    networks:
+      it-lan:
+        ipv4_address: 10.10.10.30
+    restart: unless-stopped
+
+  # ENG-WS01 bridges IT and OT — the only host on both segments.
+  eng-ws01:
+    build: ./services/eng-ws01
+    container_name: aquapure-eng-ws01
+    hostname: ENG-WS01
+    environment:
+      PLC_HOST: 10.20.30.10
+      PLC_PORT: "502"
+    networks:
+      it-lan:
+        ipv4_address: 10.10.10.40
+      ot-lan:
+        ipv4_address: 10.20.30.40
+    restart: unless-stopped
+
+  # ── OT / process network ───────────────────────────────────────────────────
+  plc-01:
+    build: ./services/plc-01
+    container_name: aquapure-plc-01
+    hostname: PLC-01
+    environment:
+      IMPACT_FLAG: ${IMPACT_FLAG}
+      PLC_BIND_HOST: 0.0.0.0
+      PLC_BIND_PORT: "502"
+    networks:
+      ot-lan:
+        ipv4_address: 10.20.30.10
+    restart: unless-stopped

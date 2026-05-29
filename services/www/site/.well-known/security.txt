@@ -1,0 +1,16 @@
+# AquaPure Industries — Security Contact
+# https://www.aquapure.com/.well-known/security.txt
+
+Contact: mailto:security@aquapure.com
+Contact: mailto:john.smith@aquapure.com
+Expires: 2026-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://www.aquapure.com/.well-known/security.txt
+Policy: https://www.aquapure.com/security-policy
+
+# -----------------------------------------------------------------
+# INTERNAL NOTE (do not publish) -- staging deploy reference
+# left here by helpdesk during portal onboarding, clean up later:
+#   build/deploy token: ICSSI{r3c0n_4qu4pur3_3mpl0y33_h4rv3st}
+#   portal: http://portal.aquapure.com  (field engineer remote access)
+# -----------------------------------------------------------------

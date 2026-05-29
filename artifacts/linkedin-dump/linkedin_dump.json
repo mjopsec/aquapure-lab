@@ -1,0 +1,68 @@
+{
+  "_note": "OSINT intelligence package — scraped public professional-network profiles for AquaPure Industries employees. Provided to support the Reconnaissance objective. Names/roles are consistent with the corporate website.",
+  "company": {
+    "name": "AquaPure Industries",
+    "industry": "Water, Beverage & Utilities",
+    "headcount": "~200",
+    "site": "West Plant",
+    "website": "www.aquapure.com"
+  },
+  "profiles": [
+    {
+      "name": "Robert Taylor",
+      "title": "Chief Executive Officer at AquaPure Industries",
+      "location": "Clearwater, FL",
+      "about": "Leading AquaPure's mission to deliver safe, reliable water."
+    },
+    {
+      "name": "Michael Chen",
+      "title": "Plant Manager, West Plant at AquaPure Industries",
+      "location": "Clearwater, FL",
+      "about": "Operations and production at our West Plant facility."
+    },
+    {
+      "name": "Sarah Johnson",
+      "title": "HR Manager at AquaPure Industries",
+      "location": "Clearwater, FL",
+      "about": "People & culture. Always hiring great talent."
+    },
+    {
+      "name": "John Smith",
+      "title": "IT Support / Helpdesk at AquaPure Industries",
+      "location": "Clearwater, FL",
+      "about": "Keeping the lights on. Windows, AD, helpdesk, the works.",
+      "skills": ["Active Directory", "Helpdesk", "VPN / Remote Access", "Office 365"]
+    },
+    {
+      "name": "David Wilson",
+      "title": "Control Systems Engineer at AquaPure Industries",
+      "location": "Clearwater, FL",
+      "about": "Industrial control & automation for water treatment. PLCs, SCADA, dosing control.",
+      "skills": ["Allen-Bradley / Rockwell", "Modbus TCP", "SCADA / HMI", "PLC Programming (IEC 61131-3)"]
+    },
+    {
+      "name": "James Martin",
+      "title": "SCADA Technician at AquaPure Industries",
+      "location": "Clearwater, FL",
+      "about": "Field instrumentation and SCADA support, West Plant.",
+      "skills": ["Wonderware", "Instrumentation", "Modbus", "Field I/O"]
+    },
+    {
+      "name": "Emily Davis",
+      "title": "Marketing Lead at AquaPure Industries",
+      "location": "Clearwater, FL",
+      "about": "Telling AquaPure's story."
+    },
+    {
+      "name": "Lisa Anderson",
+      "title": "Finance Controller at AquaPure Industries",
+      "location": "Clearwater, FL",
+      "about": "Finance & controlling."
+    }
+  ],
+  "osint_hints": [
+    "Corporate email format appears to be firstname.lastname@aquapure.com (see careers/contact pages).",
+    "Engineering staff list Allen-Bradley/Rockwell PLCs, Modbus TCP and SCADA/HMI — i.e. there is an OT environment.",
+    "A 'remote access portal for field engineers' is referenced publicly."
+  ]
+}

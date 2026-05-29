@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /portal
+Disallow: /portal/
+Disallow: /internal
+Disallow: /internal/
+Disallow: /admin
+Disallow: /.well-known/
+
+# Internal-only areas — please do not crawl.
+# Employee remote-access portal: http://portal.aquapure.com
+
+Sitemap: http://www.aquapure.com/sitemap.xml
